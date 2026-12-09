@@ -7,6 +7,7 @@ import { LanguageProvider } from "./hooks/useLanguage";
 import { ConsentBanner } from "./components/ConsentBanner";
 import { trackDiagnosticClicks, trackPageView, trackTrafficSource } from "./lib/analytics";
 import { useEffect, useRef } from "react";
+import { MotionConfig } from "framer-motion";
 import Gate from "./pages/gate";
 import CountryPage from "./pages/country";
 import CasePage from "./pages/case";
@@ -128,6 +129,10 @@ function ScrollManager() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
+      {/* Анимации появления на сайте - только сдвиг, без прозрачности: текст виден
+          без прокрутки, без JS и в снимках для ботов (09.12.2026). При «уменьшить
+          движение» в системе нет и сдвига. */}
+      <MotionConfig reducedMotion="user">
       <TooltipProvider>
         <LanguageProvider>
           <Toaster />
@@ -137,6 +142,7 @@ function App() {
           <ConsentBanner />
         </LanguageProvider>
       </TooltipProvider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

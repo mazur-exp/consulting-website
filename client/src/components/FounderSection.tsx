@@ -16,8 +16,8 @@ export const FounderSection = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ x: -12 }}
+            whileInView={{ x: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
@@ -31,8 +31,8 @@ export const FounderSection = () => {
           
           <motion.div 
             className="space-y-6"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ x: 12 }}
+            whileInView={{ x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >

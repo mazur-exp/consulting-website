@@ -1,15 +1,19 @@
 import { useEffect, ReactNode } from 'react';
+import { Check, X, Clock, CheckSquare } from 'lucide-react';
 import {
   AnswerLayout,
   AnswerCta,
   Block,
   FaqList,
   KeepReading,
+  Stat,
+  DataTable,
   faqPageSchema,
   articleSchema,
   syncOpenGraph,
 } from '../components/AnswerLayout';
 import { useLanguage } from '../hooks/useLanguage';
+import { diagnosticUrl } from '../lib/cta';
 
 const SLUG = 'grab-gojek-8-percent-commission-cap';
 const URL = `https://booster.delivery/insights/${SLUG}`;
@@ -25,6 +29,14 @@ const DATE_MODIFIED = '2026-12-09';
  * Факты только из статьи и её источников. Наши цифры только из бенчмарка 2026.
  * Раздел про Komdigi обновить, когда выйдет приказ, и поднять DATE_MODIFIED.
  * Переводов на ID и TH нет: t(ru, en) падает на английский.
+ *
+ * Визуальные блоки (CONTENT_PLAYBOOK §1, правило Алекса 09.12.2026): три крупные
+ * цифры под первым абзацем, график EBITDA GoTo, таблица «что покрывает потолок»,
+ * лента событий, чек-лист владельца с переходом в диагностику. Всё HTML с текстом,
+ * не картинками: бот без JS читает цифры как текст. Новых фактов в блоках нет,
+ * кроме значений 3-го квартала 2025 для графика: они из пресс-релиза GoTo
+ * от 29.10.2025 (S.goto2025), и проценты статьи из них сходятся: 159/190 = -16%,
+ * 227/189 = +20%.
  */
 
 const Src = ({ href, children }: { href: string; children: ReactNode }) => (
@@ -45,6 +57,7 @@ const S = {
   fine: 'https://sg.news.yahoo.com/singapore-fines-grab-uber-us-9-5m-over-042710073.html',
   profit: 'https://www.grab.com/sg/press/others/grab-reports-fourth-quarter-and-2025-results-with-first-full-year-net-profit/',
   goto: 'https://www.dealstreetasia.com/stories/goto-q3-2026-earnings-499588',
+  goto2025: 'https://gotocompany.com/en/news/press/goto-group-records-first-quarterly-adjusted-pre-tax-profit-and-raises-full-year-guidance-as-it-reports-2025-third-quarter-earnings',
   grabq3: 'https://www.sec.gov/Archives/edgar/data/1855612/000185561226000148/a2026q3-earningspressrelea.htm',
   komdigi: 'https://katadata.co.id/digital/startup/6ac74dada28c8/komdigi-akan-buat-aturan-tarif-ojol-antar-makanan-dan-barang',
   formula: 'https://katadata.co.id/digital/startup/6b07e3730da8e/komdigi-cari-formula-tarif-kurir-agar-driver-ojol-untung-konsumen-tak-terbebani',
@@ -60,11 +73,136 @@ const SOURCES: Array<[string, string]> = [
   ['Katadata, Perpres Ojol released, 08.10.2026', S.perpres],
   ['Katadata, Komdigi to set food and goods delivery tariffs, 08.10.2026', S.komdigi],
   ['Katadata, Komdigi looks for a delivery tariff formula, deadline before 31.12.2026, 26.11.2026', S.formula],
+  ['GoTo, Q3 2025 earnings press release, 29.10.2025', S.goto2025],
   ['DealStreetAsia, GoTo Q3 2026 earnings, 29.10.2026', S.goto],
   ['Grab, Q3 2026 results (SEC filing), 03.11.2026', S.grabq3],
   ['The Star (Reuters), Indonesia government backs planned Grab-GoTo merger, 13.11.2025', S.merger],
   ['Delivery Booster, Bali and Phuket Delivery Benchmark 2026', 'https://booster.delivery/benchmark'],
 ];
+
+/**
+ * График «поездки против доставки»: скорректированная EBITDA GoTo, 3-й квартал,
+ * млрд рупий. Горизонтальные полосы на HTML, а не SVG: подписи остаются обычным
+ * текстом нормального размера и на телефоне, и для бота без JS.
+ */
+const EBITDA = { ridesPrev: 190, ridesNow: 159, deliveryPrev: 189, deliveryNow: 227 };
+const EBITDA_MAX = 227;
+
+const Bar = ({ year, value, now, unit }: { year: string; value: number; now: boolean; unit: string }) => (
+  <div className="flex items-center gap-3">
+    <span className="w-10 shrink-0 text-sm text-brand-muted tabular-nums">{year}</span>
+    <div className="flex-1 min-w-0">
+      <div
+        className={`h-7 rounded-r ${now ? 'bg-brand-green-light' : 'bg-white/25'}`}
+        style={{ width: `${(value / EBITDA_MAX) * 100}%` }}
+        title={`${year}: Rp${value} ${unit}`}
+      />
+    </div>
+    <span className={`w-[5.5rem] shrink-0 text-sm tabular-nums whitespace-nowrap ${now ? 'font-semibold text-brand-text' : 'text-brand-muted'}`}>
+      Rp{value} {unit}
+    </span>
+  </div>
+);
+
+const RidesVsDelivery = () => {
+  const { t } = useLanguage();
+  const unit = t('млрд', 'bn');
+  const q = (y: string) => t(`3 кв. ${y}`, `Q3 ${y}`);
+  const Group = ({ name, prev, now, change }: { name: string; prev: number; now: number; change: string }) => (
+    <div>
+      <div className="flex items-baseline justify-between gap-3 mb-2">
+        <h3 className="font-semibold">{name}</h3>
+        <span className="text-sm font-semibold text-brand-text tabular-nums">{change}</span>
+      </div>
+      <div className="space-y-2">
+        <Bar year="2025" value={prev} now={false} unit={unit} />
+        <Bar year="2026" value={now} now unit={unit} />
+      </div>
+    </div>
+  );
+  return (
+    <figure className="rounded-xl border border-white/10 p-5 sm:p-6 my-6" data-testid="chart-rides-vs-delivery">
+      <figcaption className="mb-5">
+        <div className="font-semibold">
+          {t('Поездки против доставки: скорректированная EBITDA GoTo за 3-й квартал, млрд рупий',
+             "Rides vs delivery: GoTo's adjusted EBITDA in Q3, Rp billion")}
+        </div>
+        <div className="text-sm text-brand-muted mt-1">
+          {t('Год назад было почти поровну: Rp190 млрд и Rp189 млрд. Теперь доставка обогнала поездки: Rp227 млрд против Rp159 млрд.',
+             'A year ago the two were almost equal: Rp190bn and Rp189bn. Now delivery has overtaken rides: Rp227bn against Rp159bn.')}
+        </div>
+      </figcaption>
+      <div className="flex gap-5 text-xs text-brand-muted mb-4" aria-hidden="true">
+        <span className="flex items-center gap-2"><span className="inline-block w-3 h-3 rounded-sm bg-white/25" />{q('2025')}</span>
+        <span className="flex items-center gap-2"><span className="inline-block w-3 h-3 rounded-sm bg-brand-green-light" />{q('2026')}</span>
+      </div>
+      <div className="space-y-6">
+        <Group name={t('Поездки (мототакси и такси)', 'Rides (mobility)')} prev={EBITDA.ridesPrev} now={EBITDA.ridesNow} change="-16%" />
+        <Group name={t('Доставка', 'Delivery')} prev={EBITDA.deliveryPrev} now={EBITDA.deliveryNow} change="+20%" />
+      </div>
+      <p className="text-xs text-brand-muted mt-5">
+        {t('Источники: ', 'Sources: ')}
+        <Src href={S.goto2025}>{t('GoTo, 3-й квартал 2025', 'GoTo, Q3 2025')}</Src>
+        {' · '}
+        <Src href={S.goto}>{t('DealStreetAsia, 3-й квартал 2026', 'DealStreetAsia, Q3 2026')}</Src>
+      </p>
+    </figure>
+  );
+};
+
+/** Статус в таблице: значок + слово, цвет не единственный носитель смысла. */
+const Status = ({ kind, children }: { kind: 'yes' | 'no' | 'wait'; children: ReactNode }) => {
+  const Icon = kind === 'yes' ? Check : kind === 'no' ? X : Clock;
+  const color = kind === 'yes' ? 'text-brand-green-light' : kind === 'no' ? 'text-brand-muted' : 'text-amber-300';
+  return (
+    <span className="inline-flex gap-2 items-start">
+      <Icon className={`w-4 h-4 mt-0.5 shrink-0 ${color}`} aria-hidden="true" />
+      <span>{children}</span>
+    </span>
+  );
+};
+
+type TimelineItem = { date: string; text: string; ahead?: boolean };
+
+const Timeline = ({ items }: { items: TimelineItem[] }) => (
+  <ol className="relative border-l border-white/15 ml-2 space-y-6" data-testid="timeline-8-percent">
+    {items.map((it) => (
+      <li key={it.date} className="pl-6 relative">
+        <span
+          className={`absolute -left-[7px] top-1.5 w-3 h-3 rounded-full ${it.ahead ? 'border-2 border-amber-300 bg-brand-bg' : 'bg-brand-green-light'}`}
+          aria-hidden="true"
+        />
+        <div className={`text-sm font-semibold tabular-nums ${it.ahead ? 'text-amber-300' : 'text-brand-green-light'}`}>{it.date}</div>
+        <p className="text-brand-muted mt-1 max-w-2xl">{it.text}</p>
+      </li>
+    ))}
+  </ol>
+);
+
+type ChecklistItem = { title: string; points: ReactNode[] };
+
+const Checklist = ({ items }: { items: ChecklistItem[] }) => (
+  <ol className="space-y-6" data-testid="owner-checklist">
+    {items.map((it, i) => (
+      <li key={it.title} className="flex gap-3 sm:gap-4">
+        <CheckSquare className="w-6 h-6 text-brand-green-light shrink-0 mt-0.5" aria-hidden="true" />
+        <div>
+          <h3 className="font-semibold text-lg mb-2">
+            <span className="text-brand-muted tabular-nums mr-1">{i + 1}.</span> {it.title}
+          </h3>
+          <ul className="space-y-1.5">
+            {it.points.map((pt, j) => (
+              <li key={j} className="text-brand-muted text-sm sm:text-base flex gap-2">
+                <span className="text-brand-green shrink-0">-</span>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+);
 
 export default function InsightsGrabGojek8PercentPage() {
   const { t, language } = useLanguage();
@@ -131,6 +269,23 @@ export default function InsightsGrabGojek8PercentPage() {
             {t('Нет: потолок 8%, который действует с 1 июля 2026 года, касается только пассажирских поездок на мотоцикле, GoRide и GrabBike, и комиссию, которую Grab и Gojek берут с ресторанов, он не снизил. Изменилось другое: на чём зарабатывают площадки. Их отчёты за 3-й квартал 2026 года показывают, что большую часть прибыли теперь несут доставка и реклама, а правило о тарифах на доставку еды ещё пишется.',
                'No: the 8% cap that took effect on 1 July 2026 applies only to passenger rides on motorbikes, GoRide and GrabBike, and it did not lower the commission Grab and Gojek charge restaurants. What did change is where the platforms earn. Their Q3 2026 reports show delivery and advertising carrying more of the profit, and the tariff rule for food delivery is still being written.')}
           </p>
+          <div className="glass-card rounded-2xl p-6 my-6 grid gap-6 sm:grid-cols-3" data-testid="key-numbers">
+            <Stat
+              value="-16%"
+              label={t('прибыль Gojek на поездках за 3-й квартал 2026 к прошлому году (скорректированная EBITDA)',
+                       "Gojek's profit on rides, Q3 2026 vs a year earlier (adjusted EBITDA)")}
+            />
+            <Stat
+              value="+20%"
+              label={t('прибыль Gojek на доставке за тот же квартал (скорректированная EBITDA)',
+                       "Gojek's profit on delivery in the same quarter (adjusted EBITDA)")}
+            />
+            <Stat
+              value="+39%"
+              label={t('рекламодателей в Grab за год, и +13% расходов на одного рекламодателя',
+                       'advertisers on Grab in a year, and +13% spend per advertiser')}
+            />
+          </div>
           <p>
             {t('Я пишу это не для того, чтобы сказать, что площадки плохие. Моя компания ведёт GrabFood и GoFood для 110+ ресторанов под управлением сегодня, 200+ с 2023 года, и именно на этих двух площадках наши клиенты получают большую часть выручки с доставки. Я пишу это потому, что площадка, которая теряет один источник маржи, находит другой. В Индонезии один источник маржи только что закрыли законом. Если у вас кафе или ресторан, стоит понимать, где площадки будут искать деньги дальше.',
                'I am not writing this to say the platforms are bad. My company runs GrabFood and GoFood for 110+ restaurants under management today, 200+ since 2023, and both platforms are where our clients make most of their delivery revenue. I am writing it because a platform that loses one source of margin finds another. In Indonesia one source of margin has just been closed by law. If you own a cafe or a restaurant, it is worth understanding where the platforms will look next.')}
@@ -164,6 +319,31 @@ export default function InsightsGrabGojek8PercentPage() {
             <>The detail most headlines miss: from 1 July 2026 the 8% cap applies only to passenger rides on motorbikes, GoRide and GrabBike (<Src href={S.bisnis}>Bisnis</Src>). The Transport Minister said the cap so far covers two-wheeler passenger transport only. It does not cut what Grab and Gojek charge restaurants. No law has touched your commission.</>
           )}
         </P>
+        <div className="mt-6" data-testid="table-cap-coverage">
+          <DataTable
+            minWidth={0}
+            alignRight={false}
+            head={[t('Что', 'What'), t('Покрывает ли потолок 8%', 'Covered by the 8% cap?')]}
+            rows={[
+              [
+                t('Комиссия с водителей мототакси GoRide и GrabBike', 'Commission on GoRide and GrabBike motorbike rides'),
+                <Status kind="yes">{t('Да, с 1 июля 2026 года', 'Yes, since 1 July 2026')}</Status>,
+              ],
+              [
+                t('Другие пассажирские поездки, кроме мотоцикла', 'Other passenger rides, not on a motorbike'),
+                <Status kind="no">{t('Пока нет: министр транспорта сказал, что пока только двухколёсный транспорт', 'Not yet: the Transport Minister said two-wheelers only, so far')}</Status>,
+              ],
+              [
+                t('Комиссия ресторанов в GrabFood и GoFood', 'Restaurant commission on GrabFood and GoFood'),
+                <Status kind="no">{t('Нет, ни один закон её не менял', 'No, no law has changed it')}</Status>,
+              ],
+              [
+                t('Тарифы доставки еды и посылок', 'Food and goods delivery tariffs'),
+                <Status kind="wait">{t('Ждём приказ Komdigi: обещан до 31 декабря 2026 года, формула, а не автоматически 92/8', 'Waiting for the Komdigi regulation: due before 31 December 2026, a formula, not an automatic 92/8')}</Status>,
+              ],
+            ]}
+          />
+        </div>
       </Block>
 
       <Block title={t('Ждать, что площадки доберут маржу в другом месте', 'Expect the platforms to make up the margin elsewhere')}>
@@ -187,6 +367,7 @@ export default function InsightsGrabGojek8PercentPage() {
             <>GoTo, Gojek's parent, reported Q3 2026 at the end of October. Adjusted EBITDA of its mobility business fell 16% year on year to Rp159 billion. Adjusted EBITDA of its delivery business rose 20% to Rp227 billion. CEO Hans Patuwo said it was the first full quarter with the 8% cap on GoRide and "the impact has been significant" (<Src href={S.goto}>DealStreetAsia</Src>).</>
           )}
         </P>
+        <RidesVsDelivery />
         <P>
           {L(
             <>Grab отчитался 3 ноября 2026 года. Число активных за квартал рекламодателей на его рекламной платформе самообслуживания выросло на 39% год к году, а средние расходы одного рекламодателя - на 13%. Оборот доставки (GMV) вырос на 21% (<Src href={S.grabq3}>результаты Grab за 3-й квартал 2026, отчёт в SEC</Src>).</>,
@@ -197,6 +378,34 @@ export default function InsightsGrabGojek8PercentPage() {
           {t('Для владельца ресторана эти цифры значат одно: поездки приносят меньше, поэтому большую часть прибыли площадок несут доставка и реклама. Больше ваших конкурентов покупают рекламу, и каждый тратит больше. Аукцион рекламы становится теснее, и та же позиция с каждым кварталом стоит дороже.',
              "For a restaurant owner these numbers mean one thing: rides earn less, so delivery and advertising carry more of the platforms' profit. More of your competitors are buying ads, and each one is spending more. The ads auction gets more crowded, and the same position costs more every quarter.")}
         </P>
+      </Block>
+
+      <Block card title={t('Сверить даты: что уже случилось и что впереди', 'Check the dates: what has happened and what comes next')}>
+        <Timeline
+          items={[
+            {
+              date: t('1 июля 2026', '1 July 2026'),
+              text: t('Потолок 8% начал действовать для мототакси GoRide и GrabBike.', 'The 8% cap takes effect for GoRide and GrabBike motorbike rides.'),
+            },
+            {
+              date: t('Конец октября 2026', 'End of October 2026'),
+              text: t('Отчёт GoTo за 3-й квартал: прибыль Gojek на поездках -16%, на доставке +20%.', "GoTo's Q3 report: Gojek's profit on rides -16%, on delivery +20%."),
+            },
+            {
+              date: t('3 ноября 2026', '3 November 2026'),
+              text: t('Отчёт Grab за 3-й квартал: рекламодателей +39%, расходы одного рекламодателя +13%.', "Grab's Q3 report: advertisers +39%, spend per advertiser +13%."),
+            },
+            {
+              date: t('26 ноября 2026', '26 November 2026'),
+              text: t('Komdigi ещё работает над формулой тарифов на доставку еды и посылок.', 'Komdigi is still working on the formula for food and goods delivery tariffs.'),
+            },
+            {
+              date: t('До 31 декабря 2026', 'By 31 December 2026'),
+              text: t('Komdigi планирует выпустить приказ о тарифах доставки.', 'Komdigi aims to issue the delivery tariff regulation.'),
+              ahead: true,
+            },
+          ]}
+        />
       </Block>
 
       <Block title={t('Подготовиться к правилу о тарифах доставки еды до того, как оно выйдет', 'Prepare for the food delivery tariff rule before it lands')}>
@@ -234,38 +443,74 @@ export default function InsightsGrabGojek8PercentPage() {
         </P>
       </Block>
 
-      <Block title={t('Знать реальную стоимость заказа на каждой площадке', 'Know the real cost of an order on each platform')}>
-        <P last>
-          {t('Смотрите не на ставку комиссии в договоре, а на деньги, которые приходят на счёт после комиссии, промо, которое вы софинансируете, рекламы и отмен. Считайте на один заказ, отдельно для GrabFood и GoFood. Большинство владельцев, с которыми мы встречаемся, знают ставку комиссии, но не полную стоимость заказа. Когда условия изменятся в 2027 году, вам нужна исходная цифра для сравнения.',
-             'Do not look at the commission rate on the contract. Look at the money that lands in your account after commission, promos you co-fund, ads and cancellations. Calculate it per order, separately for GrabFood and GoFood. Most owners we meet know the commission rate but not the full cost of an order. When the terms change in 2027, you need a starting number to compare with.')}
-        </P>
-      </Block>
-
-      <Block title={t('Не переплачивать за рекламу, когда аукцион становится теснее', 'Stop overpaying for ads as the auction gets crowded')}>
-        <P last>
-          {L(
-            <>Когда в аукционе больше рекламодателей, поднять ставку - простой ответ, и часто неправильный. В нашем бенчмарке 2026 года по 96 ресторанам, которые мы ведём на Бали и Пхукете (270 568 заказов, январь-август 2026), медианный ROAS был 12,1x, пока реклама оставалась ниже 6% выручки, и 8,6x выше этой границы (<a href="/benchmark" className="text-brand-green hover:underline">бенчмарк Delivery Booster</a>). Выше примерно 6% выручки дополнительный бюджет нужно покупать лучшей карточкой и лучшей конверсией, а не более высокой ставкой. Проверяйте долю рекламы в выручке каждую неделю, а не раз в квартал.</>,
-            <>With more advertisers in the auction, a higher bid is the easy answer, and it is often the wrong one. In our 2026 benchmark of 96 restaurants we manage in Bali and Phuket (270,568 orders, January-August 2026), median ROAS was 12.1x while ads stayed under 6% of revenue and 8.6x above that line (<a href="/benchmark" className="text-brand-green hover:underline">Delivery Booster benchmark</a>). Above roughly 6% of revenue, extra budget has to be bought with a better menu page and a better conversion rate, not with a higher bid. Check your ad spend as a share of revenue every week, not once a quarter.</>
-          )}
-        </P>
-      </Block>
-
-      <Block title={t('Держать рейтинг и меню в порядке', 'Keep your rating and menu in order')}>
-        <P last>
-          {t('Когда реклама дорожает, органическая позиция стоит больше, а она зависит от того, что видит площадка: рейтинг, отмены, как часто вы онлайн и какая часть меню доступна. В том же бенчмарке 95% выручки, потерянной из-за простоев, стоп-листа и отмен, пришлось на выключенные позиции меню, а не на закрытый ресторан. Одно блюдо, оставленное в стоп-листе на неделю, стоит дороже, чем думает большинство владельцев.',
-             'When ads get more expensive, organic ranking is worth more, and it depends on what the platform sees: rating, cancellations, how often you are online, and how much of your menu is available. In the same benchmark, 95% of the revenue lost to downtime, stock-outs and cancellations came from items switched off in the menu, not from the restaurant being closed. One dish left in the stop list for a week costs more than most owners think.')}
-        </P>
-      </Block>
-
-      <Block title={t('Не зависеть от одной площадки', 'Do not depend on one platform')}>
-        <P>
-          {t('Если одно приложение даёт 90% ваших заказов, его следующее изменение условий - это ваше следующее изменение маржи. Держите живыми и рабочими и GrabFood, и GoFood, посмотрите на ShopeeFood там, где он силён в вашем районе, и собирайте своих клиентов: прямой канал заказов или список в WhatsApp стоят мало, и их комиссию никто не изменит.',
-             'If one app brings 90% of your orders, its next change of terms is your next change of margin. Keep both GrabFood and GoFood alive and working, look at ShopeeFood where it is strong in your area, and collect your own customers: a direct ordering channel or a WhatsApp list costs little and nobody can change its commission.')}
-        </P>
-        <P last>
+      <Block card title={t('Пройти чек-лист до того, как изменятся условия', 'Run this checklist before the terms change')}>
+        <Checklist
+          items={[
+            {
+              title: t('Знать реальную стоимость заказа на каждой площадке', 'Know the real cost of an order on each platform'),
+              points: [
+                t('Смотрите не на ставку комиссии в договоре, а на деньги, которые пришли на счёт после комиссии, промо, которое вы софинансируете, рекламы и отмен.',
+                  'Look past the commission rate on the contract to the money that lands in your account after commission, promos you co-fund, ads and cancellations.'),
+                t('Считайте на один заказ, отдельно для GrabFood и GoFood.', 'Calculate it per order, separately for GrabFood and GoFood.'),
+                t('Большинство владельцев, с которыми мы встречаемся, знают ставку комиссии, но не полную стоимость заказа. Когда условия изменятся в 2027 году, нужна исходная цифра для сравнения.',
+                  'Most owners we meet know the commission rate but not the full cost of an order. When the terms change in 2027, you need a starting number to compare with.'),
+              ],
+            },
+            {
+              title: t('Не переплачивать за рекламу, когда аукцион становится теснее', 'Stop overpaying for ads as the auction gets crowded'),
+              points: [
+                t('Проверяйте долю рекламы в выручке каждую неделю, а не раз в квартал.', 'Check your ad spend as a share of revenue every week, not once a quarter.'),
+                L(
+                  <>Ниже 6% выручки медианный ROAS был 12,1x, выше - 8,6x (<a href="/benchmark" className="text-brand-green hover:underline">бенчмарк Delivery Booster 2026</a>: 96 ресторанов на Бали и Пхукете, 270 568 заказов, январь-август 2026).</>,
+                  <>Under 6% of revenue median ROAS was 12.1x, above it 8.6x (<a href="/benchmark" className="text-brand-green hover:underline">Delivery Booster benchmark 2026</a>: 96 restaurants in Bali and Phuket, 270,568 orders, January-August 2026).</>
+                ),
+                t('Выше примерно 6% выручки покупайте рост лучшей карточкой и конверсией, а не более высокой ставкой.',
+                  'Above roughly 6% of revenue, buy growth with a better menu page and conversion rate, not with a higher bid.'),
+              ],
+            },
+            {
+              title: t('Держать рейтинг и меню в порядке', 'Keep your rating and menu in order'),
+              points: [
+                t('Когда реклама дорожает, органическая позиция стоит больше. Она зависит от рейтинга, отмен, того, как часто вы онлайн, и какая часть меню доступна.',
+                  'When ads get more expensive, organic ranking is worth more. It depends on rating, cancellations, how often you are online and how much of your menu is available.'),
+                t('95% выручки, потерянной из-за простоев, стоп-листа и отмен, пришлось на выключенные позиции меню, а не на закрытый ресторан.',
+                  '95% of the revenue lost to downtime, stock-outs and cancellations came from items switched off in the menu, not from the restaurant being closed.'),
+                t('Одно блюдо, оставленное в стоп-листе на неделю, стоит дороже, чем думает большинство владельцев.',
+                  'One dish left in the stop list for a week costs more than most owners think.'),
+              ],
+            },
+            {
+              title: t('Не зависеть от одной площадки', 'Do not depend on one platform'),
+              points: [
+                t('Если одно приложение даёт 90% ваших заказов, его следующее изменение условий - это ваше следующее изменение маржи.',
+                  'If one app brings 90% of your orders, its next change of terms is your next change of margin.'),
+                t('Держите живыми и рабочими и GrabFood, и GoFood, посмотрите на ShopeeFood там, где он силён в вашем районе.',
+                  'Keep both GrabFood and GoFood alive and working, and look at ShopeeFood where it is strong in your area.'),
+                t('Собирайте своих клиентов: прямой канал заказов или список в WhatsApp стоят мало, и их комиссию никто не изменит.',
+                  'Collect your own customers: a direct ordering channel or a WhatsApp list costs little and nobody can change its commission.'),
+              ],
+            },
+          ]}
+        />
+        <p className="text-brand-muted max-w-3xl mt-8">
           {t('Ничего из этого не новый совет. Новое - время. Площадки уже показали в своих отчётах, на чём будут зарабатывать в 2027 году, а правила для доставки еды окажутся на столе через несколько недель.',
              'None of this is new advice. What is new is the timing. The platforms have already shown in their reports where they will earn in 2027, and the food delivery rules will be on the table within weeks.')}
-        </P>
+        </p>
+        <div className="mt-6 rounded-xl border border-brand-green/40 bg-brand-green/[0.06] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+          <p className="text-sm text-brand-muted flex-1">
+            {t('Пункт 3 можно проверить за минуту: бесплатная диагностика на diagnostic.booster.delivery покажет рейтинг, выключенные сейчас позиции, жалобы в последних 50 отзывах и оценку потерянных заказов. Без логина и оплаты.',
+               'Item 3 takes a minute to check: the free diagnostic at diagnostic.booster.delivery shows your rating, items switched off right now, complaints in the last 50 reviews and an estimate of lost orders. No login, no payment.')}
+          </p>
+          <a
+            href={diagnosticUrl('insights-8-percent-checklist', language)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block brand-gradient px-6 py-3 rounded-lg font-semibold text-center shrink-0"
+            data-testid="cta-checklist-diagnostic"
+          >
+            {t('Проверить карточку бесплатно', 'Check my listing free')}
+          </a>
+        </div>
       </Block>
 
       <Block card title={t('Что мы находим на аккаунтах вроде вашего', 'What we find on accounts like yours')}>

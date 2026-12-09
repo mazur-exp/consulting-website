@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, MotionConfig } from 'framer-motion';
 import { Link } from 'wouter';
 import { ArrowLeft } from 'lucide-react';
 import { AnimatedBackground } from './AnimatedBackground';
@@ -10,12 +10,73 @@ import { useLanguage } from '../hooks/useLanguage';
 import { diagnosticUrl, messengerUrl } from '../lib/cta';
 import { ANSWER_MATERIALS, ASSET_MATERIALS } from './AnswersIndex';
 
+/**
+ * Появление блока при прокрутке: только лёгкий сдвиг, без прозрачности.
+ *
+ * Раньше блок стартовал с opacity: 0 и проявлялся, когда попадал в экран.
+ * Из-за этого (09.12.2026) текст ниже первого экрана был невидим: на полном
+ * скриншоте страницы (браузер не прокручивает, IntersectionObserver не
+ * срабатывает) - пустые области; в пререндере, который читают боты без JS, -
+ * 13 из 16 блоков статьи про 8% с inline-стилем opacity: 0. Текст в HTML был,
+ * но спрятан, а спрятанный текст поисковики и ИИ считают второсортным.
+ * Теперь текст виден всегда: без прокрутки, без JS и при prefers-reduced-motion
+ * (MotionConfig reducedMotion="user" в AnswerLayout отключает и сдвиг).
+ */
 export const fadeIn = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 },
+  initial: { y: 12 },
+  whileInView: { y: 0 },
+  transition: { duration: 0.5 },
   viewport: { once: true },
 };
+
+/** Крупная цифра с подписью. Общая для /benchmark и статей. */
+export const Stat = ({ value, label }: { value: string; label: ReactNode }) => (
+  <div>
+    <div className="text-3xl sm:text-4xl font-bold text-brand-green tabular-nums">{value}</div>
+    <div className="text-sm text-brand-muted mt-1">{label}</div>
+  </div>
+);
+
+/** Таблица данных в стиле сайта. Общая для /benchmark и статей. */
+export const DataTable = ({
+  head,
+  rows,
+  minWidth = 520,
+  alignRight = true,
+}: {
+  head: string[];
+  rows: ReactNode[][];
+  /** Ширина, ниже которой таблица прокручивается вбок, а не сжимается. */
+  minWidth?: number;
+  /** Колонки после первой - числа, выравниваются вправо. Для текстовых колонок false. */
+  alignRight?: boolean;
+}) => (
+  <div className="overflow-x-auto -mx-2 px-2">
+    <table className="w-full text-sm" style={{ minWidth }}>
+      <thead>
+        <tr className="text-left border-b border-white/10">
+          {head.map((h, i) => (
+            <th key={h} className={`py-3 pr-4 font-semibold ${i && alignRight ? 'text-right' : ''}`}>{h}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r, i) => (
+          <tr key={i} className="border-b border-white/5 align-top">
+            {r.map((c, j) => (
+              <td
+                key={j}
+                className={`py-3 pr-4 ${j ? `${alignRight ? 'text-right tabular-nums ' : ''}text-brand-muted` : 'font-medium'}`}
+              >
+                {c}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+);
 
 /** Section with the site's glass-card look. */
 export const Block = ({
@@ -110,6 +171,7 @@ export const AnswerLayout = ({
 
   return (
     <CountryProvider country="id">
+      <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-brand-bg text-brand-text overflow-x-hidden">
         {schemas.map((schema, i) => (
           <script
@@ -145,6 +207,7 @@ export const AnswerLayout = ({
         </main>
         <Footer />
       </div>
+      </MotionConfig>
     </CountryProvider>
   );
 };

@@ -1,4 +1,4 @@
-import { syncOpenGraph } from '../components/AnswerLayout';
+import { syncOpenGraph, fadeIn } from '../components/AnswerLayout';
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'wouter';
@@ -10,12 +10,6 @@ import { DiagnosticNote } from '../components/DiagnosticNote';
 import { CountryProvider } from '../hooks/useCountry';
 import { useLanguage } from '../hooks/useLanguage';
 
-const fadeIn = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 },
-  viewport: { once: true },
-};
 
 /** Verifiable company page: /about. Written to be citable by AI search engines:
  *  legal entity, founding year, founder, software, disambiguation. */

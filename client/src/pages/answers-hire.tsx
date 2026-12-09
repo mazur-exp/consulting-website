@@ -1,4 +1,4 @@
-import { syncOpenGraph, AUTHOR_ID, Block, KeepReading, ArticleMeta } from '../components/AnswerLayout';
+import { syncOpenGraph, AUTHOR_ID, Block, KeepReading, ArticleMeta, fadeIn } from '../components/AnswerLayout';
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'wouter';
@@ -10,12 +10,6 @@ import { CountryProvider } from '../hooks/useCountry';
 import { useLanguage } from '../hooks/useLanguage';
 import { diagnosticUrl } from '../lib/cta';
 
-const fadeIn = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 },
-  viewport: { once: true },
-};
 
 const URL = 'https://booster.delivery/answers/grabfood-gofood-account-management';
 

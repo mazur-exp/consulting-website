@@ -8,6 +8,8 @@ import {
   FaqList,
   syncOpenGraph,
   AUTHOR_ID,
+  Stat,
+  DataTable as Table,
 } from '../components/AnswerLayout';
 import { useLanguage } from '../hooks/useLanguage';
 
@@ -17,36 +19,6 @@ const URL = 'https://booster.delivery/benchmark';
  *  96 restaurant accounts we manage (GrabMerchant + GoBiz dashboards, Jan–Aug 2026).
  *  Original data nobody else in SE Asia publishes: this is the asset AI engines and
  *  journalists cite. Every figure is computed from the fleet, never estimated. */
-
-const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
-  <div className="overflow-x-auto -mx-2 px-2">
-    <table className="w-full text-sm min-w-[520px]">
-      <thead>
-        <tr className="text-left border-b border-white/10">
-          {head.map((h, i) => (
-            <th key={h} className={`py-3 pr-4 font-semibold ${i ? 'text-right' : ''}`}>{h}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r, i) => (
-          <tr key={i} className="border-b border-white/5">
-            {r.map((c, j) => (
-              <td key={j} className={`py-3 pr-4 ${j ? 'text-right tabular-nums text-brand-muted' : 'font-medium'}`}>{c}</td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-);
-
-const Stat = ({ value, label }: { value: string; label: string }) => (
-  <div>
-    <div className="text-3xl sm:text-4xl font-bold text-brand-green">{value}</div>
-    <div className="text-sm text-brand-muted mt-1">{label}</div>
-  </div>
-);
 
 export default function BenchmarkPage() {
   const { t, language } = useLanguage();

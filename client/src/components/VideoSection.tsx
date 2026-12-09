@@ -55,8 +55,8 @@ export const VideoSection = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          whileInView={{ y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
@@ -67,8 +67,8 @@ export const VideoSection = () => {
 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ x: -12 }}
+            whileInView={{ x: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
@@ -120,8 +120,8 @@ export const VideoSection = () => {
 
           <motion.div
             className="space-y-4"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ x: 12 }}
+            whileInView={{ x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
@@ -129,8 +129,8 @@ export const VideoSection = () => {
               <motion.div
                 key={index}
                 className="flex items-start space-x-3"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ y: 12 }}
+                whileInView={{ y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 * index }}
                 viewport={{ once: true }}
                 data-testid={`text-video-point-${index}`}

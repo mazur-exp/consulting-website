@@ -5,18 +5,12 @@ import { ArrowLeft, Check } from 'lucide-react';
 import { AnimatedBackground } from '../components/AnimatedBackground';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
-import { syncOpenGraph } from '../components/AnswerLayout';
+import { syncOpenGraph, fadeIn } from '../components/AnswerLayout';
 import { CountryProvider } from '../hooks/useCountry';
 import { useLanguage } from '../hooks/useLanguage';
 import { messengerUrl, WHATSAPP_DISPLAY } from '../lib/cta';
 import { COMPANY } from '../config/company';
 
-const fadeIn = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 },
-  viewport: { once: true },
-};
 
 /**
  * /pricing: услуги, цена, как платить, реквизиты. Требование платёжного провайдера

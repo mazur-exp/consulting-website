@@ -93,8 +93,8 @@ export default function Gate() {
         {!showPicker ? (
           <motion.div
             className="text-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ y: 8 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.4 }}
             data-testid="gate-loading"
           >
@@ -107,8 +107,8 @@ export default function Gate() {
         ) : (
           <motion.div
             className="solid-panel rounded-3xl p-6 sm:p-10 max-w-3xl w-full text-center shadow-2xl"
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            initial={{ y: 12 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.35, ease: 'easeOut' }}
             data-testid="gate-picker"
           >
@@ -137,8 +137,8 @@ export default function Gate() {
                     choose(c.code);
                   }}
                   data-testid={`button-choose-${c.code}`}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ y: 12 }}
+                  animate={{ y: 0 }}
                   transition={{ duration: 0.3, delay: 0.05 * index }}
                   className="glass-card border border-white/20 rounded-2xl p-4 sm:p-5 hover:bg-white/10 hover:border-brand-green/50 transition-all duration-300 group"
                 >
