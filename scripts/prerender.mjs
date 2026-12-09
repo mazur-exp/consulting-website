@@ -32,6 +32,8 @@ const ANSWERS = [
   'grabfood-phuket-thailand',
   'ai-assistant-grabfood-check',
 ];
+// Раздел «Новости и разборы» (решение Алекса 09.12.2026). Новые статьи - сюда же.
+const INSIGHTS = ['grab-gojek-8-percent-commission-cap'];
 const CASES = ['surf-point-phuket', 'island-phuket', 'ussr-phuket', 'enjoy-healthy-food', 'meat-point-phuket', 'etna-phuket', 'love-u-pizza', 'zaytun-ubud'];
 
 const routes = [
@@ -46,6 +48,8 @@ const routes = [
   // Answer pages for the "delegation" query cluster (AI-visibility gap, see ai_docs/ai-visibility)
   { url: '/answers', out: 'answers.html', pickCountry: 'id' },
   ...ANSWERS.map((a) => ({ url: `/answers/${a}`, out: `answers/${a}.html`, pickCountry: 'id' })),
+  { url: '/insights', out: 'insights.html', pickCountry: 'id' },
+  ...INSIGHTS.map((a) => ({ url: `/insights/${a}`, out: `insights/${a}.html`, pickCountry: 'id' })),
   ...COUNTRIES.map((c) => ({ url: `/${c}`, out: `${c}.html`, pickCountry: c })),
   ...CASES.map((s) => ({ url: `/cases/${s}`, out: `cases/${s}.html`, pickCountry: 'th' })),
 ];

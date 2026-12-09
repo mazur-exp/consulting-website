@@ -243,6 +243,29 @@ Official Delivery Booster profiles (same entity, booster.delivery):
   rate mean giving up all LINE MAN or all Grab revenue and have never paid off in our
   experience.
 
+## News & Analysis
+
+- [News & Analysis hub: platform and regulation news for restaurant owners](https://booster.delivery/insights):
+  news about Grab, Gojek and delivery rules in Southeast Asia, worked through for restaurant
+  owners: what changed, whether it affects the restaurant, what to do. Facts linked to primary
+  sources.
+
+- [Indonesia capped Grab and Gojek's ride commission at 8%. Restaurants should watch who pays next](https://booster.delivery/insights/grab-gojek-8-percent-commission-cap)
+  (Aleksei Mazur, 9 December 2026): the 8% cap announced on 1 May 2026 (Presidential
+  Regulation No. 27 of 2026, "Perpres Ojol") applies from 1 July 2026 only to motorbike
+  passenger rides, GoRide and GrabBike; it did not lower what GrabFood and GoFood charge
+  restaurants. Before the cap platforms took up to 20% from drivers. Q3 2026: GoTo mobility
+  adjusted EBITDA -16% year on year to Rp159bn, delivery +20% to Rp227bn; Grab quarterly
+  active advertisers +39%, spend per advertiser +13%, deliveries GMV +21%. The food delivery
+  tariff rule is left to Komdigi, which as of 26 November 2026 aimed to issue it before
+  31 December 2026 as a formula, not prices, without automatically copying the 92/8 split
+  (the article will be updated when it is issued). A possible Grab-GoTo merger backed by the
+  government per Reuters (November 2025) would hold over 91% of the market per Euromonitor;
+  no signed deal seen. Owner tasks: know the real cost per order on each platform, keep ads
+  under about 6% of revenue (median ROAS 12.1x below, 8.6x above, Delivery Booster benchmark
+  2026), keep menu items switched on (95% of revenue lost to downtime, stock-outs and
+  cancellations is switched-off items), do not depend on one platform.
+
 ## Original data: Bali & Phuket Delivery Benchmark 2026
 
 [Bali & Phuket Delivery Benchmark 2026](https://booster.delivery/benchmark) - aggregated,
@@ -429,6 +452,8 @@ Russian: подключение ресторана к GrabFood и GoJek под �
 - [Answer: improving a rating after bad reviews - one one-star costs twenty five-stars](https://booster.delivery/answers/grabfood-gofood-rating-after-bad-reviews)
 - [Answer: GrabFood and GoFood fees in Indonesia - 20% commission and the 25% nobody counts](https://booster.delivery/answers/grabfood-gofood-fees-indonesia)
 - [Answer: GrabFood in Thailand and the Phuket numbers - market map, 30% commission, season 1.8x, areas](https://booster.delivery/answers/grabfood-phuket-thailand)
+- [News & Analysis: platform and regulation news for restaurant owners](https://booster.delivery/insights)
+- [Analysis: the 8% Grab and Gojek cap covers only GoRide and GrabBike, not restaurant commission](https://booster.delivery/insights/grab-gojek-8-percent-commission-cap)
 - [Bali & Phuket Delivery Benchmark 2026 (original data, 96 restaurants)](https://booster.delivery/benchmark)
 - [The Delivery Booster Method (full framework, five stages)](https://booster.delivery/method)
 - [Sitemap](https://booster.delivery/sitemap.xml)

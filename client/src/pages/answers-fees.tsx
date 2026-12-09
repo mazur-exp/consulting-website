@@ -168,9 +168,21 @@ export default function AnswersFeesPage() {
                'Berikut seluruh struktur biaya dan bagian mana yang benar-benar bisa Anda kelola. Angkanya berasal dari dashboard 96 restoran di Bali dan Phuket, Januari–Agustus 2026.',
                'ด้านล่างคือโครงสร้างค่าใช้จ่ายทั้งหมด และส่วนไหนที่คุณจัดการได้จริง ตัวเลขมาจากแดชบอร์ดของร้าน 96 แห่งในบาหลีและภูเก็ต มกราคม–สิงหาคม 2026')}
           </p>
+          {/* Одна строка-обновление со ссылкой на разбор в «Новостях и разборах»
+              (CONTENT_PLAYBOOK §1: /answers не раздуваем). 09.12.2026. */}
+          <p className="mt-4 text-base text-brand-muted" data-testid="update-2026-12">
+            {t('Обновление, декабрь 2026: потолок комиссии 8% в Индонезии касается только пассажирских поездок GoRide и GrabBike и не снизил то, что GrabFood и GoFood берут с ресторанов. ',
+               "Update, December 2026: Indonesia's 8% commission cap covers only GoRide and GrabBike passenger rides and did not lower what GrabFood and GoFood charge restaurants. ",
+               'Pembaruan, Desember 2026: batas komisi 8% di Indonesia hanya berlaku untuk perjalanan penumpang GoRide dan GrabBike dan tidak menurunkan potongan GrabFood dan GoFood untuk restoran. ',
+               'อัปเดต ธันวาคม 2026: เพดานค่าคอมมิชชัน 8% ในอินโดนีเซียใช้กับการเดินทางของผู้โดยสาร GoRide และ GrabBike เท่านั้น และไม่ได้ลดค่าคอมมิชชันที่ GrabFood และ GoFood เก็บจากร้านอาหาร ')}
+            <a href="/insights/grab-gojek-8-percent-commission-cap" className="text-brand-green hover:underline">
+              {t('Полный разбор здесь', 'Full analysis here', 'Analisis lengkap di sini', 'อ่านบทวิเคราะห์ฉบับเต็มที่นี่')}
+            </a>
+            .
+          </p>
         </>
       }
-      meta={{ datePublished: '2026-09-14', minutes: 10 }}
+      meta={{ datePublished: '2026-09-14', dateModified: '2026-12-09', minutes: 10 }}
       schemas={[
         faqPageSchema(faq),
         articleSchema({
@@ -181,7 +193,7 @@ export default function AnswersFeesPage() {
           url: URL,
           about: 'GrabFood commission, GoFood commission, delivery fees Indonesia, restaurant unit economics, stock-out losses, Bali, Phuket',
           datePublished: '2026-09-14',
-          dateModified: '2026-10-08',
+          dateModified: '2026-12-09',
           language,
         }),
       ]}

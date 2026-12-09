@@ -35,6 +35,10 @@ const ANSWERS = [
   'grabfood-phuket-thailand',
   'ai-assistant-grabfood-check',
 ];
+const INSIGHTS = ['grab-gojek-8-percent-commission-cap'];
+const INSIGHT_SRC = {
+  'grab-gojek-8-percent-commission-cap': `client/src/pages/insights-grab-gojek-8-percent.tsx`,
+};
 const CASES = ['surf-point-phuket', 'island-phuket', 'ussr-phuket', 'enjoy-healthy-food', 'meat-point-phuket', 'etna-phuket', 'love-u-pizza', 'zaytun-ubud'];
 
 const P = 'client/src/pages';
@@ -75,6 +79,11 @@ const pages = [
   { path: '/answers', priority: '0.8', changefreq: 'weekly', src: [`${P}/answers-hub.tsx`] },
   ...ANSWERS.map((a) => ({
     path: `/answers/${a}`, priority: '0.8', changefreq: 'monthly', src: [ANSWER_SRC[a]],
+  })),
+  // Раздел «Новости и разборы»: хаб меняется с каждой новой статьёй (реестр InsightsIndex).
+  { path: '/insights', priority: '0.8', changefreq: 'weekly', src: [`${P}/insights-hub.tsx`, 'client/src/components/InsightsIndex.tsx'] },
+  ...INSIGHTS.map((a) => ({
+    path: `/insights/${a}`, priority: '0.8', changefreq: 'monthly', src: [INSIGHT_SRC[a]],
   })),
   ...CASES.map((s) => ({
     path: `/cases/${s}`, priority: '0.7', changefreq: 'monthly', src: [`${P}/case.tsx`, `${C}/cases.ts`, `${C}/case-studies.ts`],

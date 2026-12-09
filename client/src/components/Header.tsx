@@ -57,6 +57,8 @@ export const Header = () => {
     { href: anchor('price'), label: t('Цена', 'Pricing', 'Harga', 'ราคา') },
     { href: anchor('faq'), label: t('Вопросы', 'FAQ', 'Pertanyaan', 'คำถาม') },
     { href: onHome ? '#answers' : '/answers', label: t('Ответы', 'Answers', 'Jawaban', 'คำตอบ') },
+    // Раздел «Новости и разборы» (решение Алекса 09.12.2026): на всех страницах, не якорь.
+    { href: '/insights', label: t('Новости', 'News', 'Berita', 'ข่าว') },
   ];
   const countryName = t(country.nameRu, country.nameEn, country.nameId, country.nameTh);
 

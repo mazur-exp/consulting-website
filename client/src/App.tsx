@@ -26,6 +26,8 @@ import AnswersFeesPage from "./pages/answers-fees";
 import AnswersPhuketThailandPage from "./pages/answers-phuket-thailand";
 import AnswersAiAssistantCheckPage from "./pages/answers-ai-assistant-check";
 import AnswersHubPage from "./pages/answers-hub";
+import InsightsHubPage from "./pages/insights-hub";
+import InsightsGrabGojek8PercentPage from "./pages/insights-grab-gojek-8-percent";
 import MethodPage from "./pages/method";
 import BenchmarkPage from "./pages/benchmark";
 import { COUNTRY_ORDER, pathForCountry } from "./config/countries";
@@ -61,6 +63,8 @@ function Router() {
       <Route path="/answers/grabfood-phuket-thailand" component={AnswersPhuketThailandPage} />
       <Route path="/answers/ai-assistant-grabfood-check" component={AnswersAiAssistantCheckPage} />
       <Route path="/answers" component={AnswersHubPage} />
+      <Route path="/insights/grab-gojek-8-percent-commission-cap" component={InsightsGrabGojek8PercentPage} />
+      <Route path="/insights" component={InsightsHubPage} />
       <Route path="/method" component={MethodPage} />
       <Route path="/benchmark" component={BenchmarkPage} />
       <Route path="/cases/:slug">

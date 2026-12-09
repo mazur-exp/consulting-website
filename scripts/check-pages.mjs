@@ -40,6 +40,26 @@ for (const slug of slugs) {
   }
 }
 
+// Раздел «Новости и разборы» (/insights/*, с 09.12.2026): те же реестры, только
+// вместо AnswersIndex - InsightsIndex. Плюс сам хаб /insights в пререндере и sitemap.
+const insightSlugs = [...app.matchAll(/path="\/insights\/([a-z0-9-]+)"/g)].map((m) => m[1]);
+const insightTargets = [
+  { file: 'scripts/prerender.mjs', what: 'снапшоты для ботов' },
+  { file: 'scripts/sitemap.mjs', what: 'sitemap' },
+  { file: 'client/public/llms.txt', what: 'llms.txt (его читают ИИ-краулеры)' },
+  { file: 'client/src/components/InsightsIndex.tsx', what: 'реестр раздела и хаб /insights' },
+].map((t) => ({ ...t, text: read(t.file) }));
+for (const slug of insightSlugs) {
+  for (const t of insightTargets) {
+    if (!t.text.includes(slug)) missing.push({ slug: `insights/${slug}`, file: t.file, what: t.what });
+  }
+}
+if (insightSlugs.length) {
+  for (const t of insightTargets.slice(0, 3)) {
+    if (!t.text.includes('/insights')) missing.push({ slug: 'insights (хаб)', file: t.file, what: t.what });
+  }
+}
+
 if (missing.length) {
   console.error('\ncheck-pages: страница добавлена не везде.\n');
   for (const m of missing) {
@@ -50,4 +70,4 @@ if (missing.length) {
   process.exit(1);
 }
 
-console.log(`check-pages: ${slugs.length} страниц кластера, все на месте в ${targets.length} реестрах`);
+console.log(`check-pages: ${slugs.length} страниц кластера и ${insightSlugs.length} статей раздела /insights, все на месте в реестрах`);
