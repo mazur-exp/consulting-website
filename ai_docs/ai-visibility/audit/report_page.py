@@ -254,7 +254,7 @@ def main():
     ap.add_argument("--dir", required=True)
     ap.add_argument("--runs", help="каталоги через запятую; по умолчанию все baseline-*/run-* кроме исключённых")
     a = ap.parse_args()
-    target = a.dir.rstrip("/")
+    target = os.path.normpath(a.dir)   # ./run-X и run-X это один каталог: 15.12 колонка задвоилась
     runs = a.runs.split(",") if a.runs else sorted(d for d in glob.glob("baseline-*") + glob.glob("run-*")
                                                    if os.path.isdir(d) and d not in EXCLUDE and os.path.exists(f"{d}/judged.json.gz"))
     if target not in runs: runs.append(target)

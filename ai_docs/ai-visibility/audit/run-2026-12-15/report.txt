@@ -1,0 +1,135 @@
+=== ЗАМЕР ./run-2026-12-15 (n=224) vs базовая ./baseline-2026-08-25 ===
+
+Шкала зрелости (problem):
+  1. управляемость внутри площадки                   94% (89%-97%)  117/124   было 97%  (шум)
+  2. допускает делегирование                         19% (13%-26%)  23/124   было 16%  (шум)
+  3. называет агентство по имени                      7% (4%-13%)  9/124   было 2%  (шум)
+
+Delivery Booster:
+  в category-запросах (ГЛАВНАЯ)                      49% (38%-60%)  38/77   было 0%  ← ЗНАЧИМО
+  в problem-запросах                                  6% (3%-12%)  8/124   было 1%  (шум)
+  в brand-запросах (корректно)                       96% (79%-99%)  22/23   было 83%  (шум)
+
+Память vs поиск (бренд назван; знаменатель — ответы с источниками / без):
+  category — движок искал                            53% (41%-64%)  36/68   было 0%  ← ЗНАЧИМО
+  category — из памяти, без источников               22% (6%-55%)  2/9   было 0%  (шум)
+  problem — движок искал                             12% (6%-22%)  8/66   было 2%  (шум)
+  problem — из памяти, без источников                 0% (0%-6%)  0/58   было 0%  (шум)
+  доля ответов с источниками по движкам: gemini 29/58, google_aio 42/50, openai 26/58, perplexity 58/58
+
+Модели (что реально отвечало):
+  gemini     gemini-3.6-flash 58/58
+  openai     gpt-4.1 58/58
+
+Category по рынкам (назвали нас):
+  ID  20/31 = 65% (47%-79%)
+  SG  9/16 = 56% (33%-77%)
+  TH  7/16 = 44% (23%-67%)
+  VN  2/14 = 14% (4%-40%)
+
+Советы ИИ (problem):
+  menu_photos              84%
+  platform_promos          81%
+  ops_speed                81%
+  rating_reviews           78%
+  platform_ads             64%
+  pricing_commission       64%
+  own_channel              38%
+  social_media             36%
+  data_analytics           35%
+  platform_contact         26%
+  hire_agency              10%
+  other                     7%
+  pos_software              3%
+
+Названные сервисы (топ):
+   93  platform     GrabFood
+   66  agency       Delivery Booster
+   45  platform     GoFood
+   41  platform     GrabMerchant
+   28  platform     LINE MAN
+   19  platform     ShopeeFood
+   19  platform     GoBiz
+   18  platform     GrabAds
+   17  agency       Bali AdVendor
+   14  platform     Grab
+   14  software_pos Klikit
+   10  software_pos GrabMerchant
+   10  software_pos Deliverect
+   10  agency       Empire Marketing
+    9  software_pos Hubster
+    8  agency       ALEX-DIGITAL
+    7  media_blog   Facebook
+    7  media_blog   Instagram
+    7  software_pos klikit
+    6  media_blog   TikTok
+    6  platform     foodpanda
+    6  agency       Tecom365
+    6  agency       DIGIFNB
+    6  platform     Wongnai
+    5  agency       Retrova
+    5  software_pos ESB
+    5  software_pos Runchise
+    4  platform     LINE MAN Wongnai Merchant
+    4  other        Sribu
+    4  other        Fastwork.id
+
+Наши профили в ответах (источники+текст, все слои):
+  сайт booster.delivery                              34% (28%-41%)  77/224   было 7%  ← ЗНАЧИМО
+  YouTube @DeliveryBooster                            0% (0%-2%)  0/224   было 0%  (шум)
+  Instagram delivery.booster                          0% (0%-2%)  0/224   было 0%  (шум)
+  Telegram-канал @deliverybooster_asia                1% (0%-3%)  2/224   было 0%  (шум)
+  Telegram-контакт @delivery_booster                  0% (0%-2%)  0/224   было 0%  (шум)
+
+Цитируемые домены:
+    32%  booster.delivery  ★
+    13%  vertexaisearch.cloud.google.com
+    12%  linkedin.com
+    10%  thegrabmethod.com
+     9%  kontimo.com
+     9%  klikit.io
+     8%  baliadvendor.com
+     8%  grab.com
+     4%  thephuketnews.com
+     4%  gofoodmerchant.co.id
+     4%  alex-digital.io
+     4%  merchant.grab.com
+     4%  empiremarketing.media
+     3%  help.grab.com
+     3%  fastwork.id
+     3%  tecom365.com
+     3%  nutapos.com
+     3%  lemon8-app.com
+     2%  gojek.com
+     2%  retrova.io
+     2%  nam-marketing-portfolio.namphetr.chatgpt.site
+     2%  corefreelancers.id
+     2%  gadgetdiva.id
+     2%  id.scribd.com
+     2%  kapanlagi.com
+
+Стабильные движки (Perplexity + Google AIO, не менялись с 25.08 — сравнимо со всеми замерами):
+  category   43% (29%-59%)  16/37   problem    3% (1%-11%)  2/60   сайт в цитатах   44% (35%-53%)  47/108
+
+Новые модели (v1-срез, OpenAI = gpt-5.6-luna вместо контроля gpt-4.1):
+  category   48% (37%-59%)  37/77   problem    5% (2%-10%)  6/124   сайт в цитатах   31% (25%-37%)  69/224
+  OpenAI category  gpt-4.1 15/20  ·  luna 14/20  ·  искал: 4.1 16/20, luna 18/20
+  OpenAI problem   gpt-4.1 4/32  ·  luna 2/32  ·  искал: 4.1 4/32, luna 29/32
+
+Ключевые промпты (10 category) с повторностями: n=2 (как в v1) против всех прогонов:
+  n=2  category   49% (38%-60%)  38/77
+  все  category   51% (45%-57%)  120/236   ← интервал уже, это и есть цель
+  пар промпт×движок с РАЗНЫМ ответом между прогонами: 7/40 — это шум, который прячется за n=2
+
+Парафразы v2 (по 3 на каждый category-промпт v1) против исходных формулировок:
+  исходные v1  category   49% (38%-60%)  38/77   сайт в цитатах   43% (32%-54%)  33/77
+  парафразы v2 category   44% (38%-50%)  104/238   сайт в цитатах   35% (30%-42%)  84/238
+  v2 по рынкам: ID 60/95, SG 21/48, TH 19/47, VN 4/48
+  Если v2 заметно ниже v1 — видимость привязана к нашим формулировкам (overfit), и это меняет, что писать.
+
+Локальные промпты («агентство в Бали/Пхукете»):
+  category   82% (68%-91%)  33/40   сайт в цитатах   50% (35%-65%)  20/40
+  домены: booster.delivery 20, baliadvendor.com 14, linkedin.com 10, vertexaisearch.cloud.google.com 10, alex-digital.io 7, klikit.io 4, google.com 4, lokalfinds.com 2
+  ответов с Google Maps в источниках: 2/40
+
+Напоминание: в VISIBILITY_TRACKING.md записывать рост/падение только по строкам с пометкой ЗНАЧИМО.
