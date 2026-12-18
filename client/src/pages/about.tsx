@@ -65,7 +65,8 @@ export default function AboutPage() {
   const appSchema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'Delivery Booster App',
+    name: 'Delivery Tracker',
+    alternateName: 'Delivery Booster App',
     url: 'https://app.booster.delivery',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
@@ -170,7 +171,7 @@ export default function AboutPage() {
               {/* Software */}
               <motion.div {...fadeIn} className="glass-card p-6 sm:p-8 rounded-2xl mt-12">
                 <h2 className="text-2xl font-bold mb-4">
-                  {t('Собственный софт: Delivery Booster App', 'Our software: Delivery Booster App', 'Software kami sendiri: Delivery Booster App', 'ซอฟต์แวร์ของเรา: Delivery Booster App')}
+                  {t('Собственный софт: Delivery Tracker', 'Our software: Delivery Tracker', 'Software kami sendiri: Delivery Tracker', 'ซอฟต์แวร์ของเรา: Delivery Tracker')}
                 </h2>
                 <p className="text-brand-muted mb-6 max-w-3xl">
                   {t(
@@ -203,14 +204,14 @@ export default function AboutPage() {
                   <ExternalLink className="w-4 h-4" />
                 </a>
                 <p className="text-sm text-brand-muted mt-3">
-                  {t('Первый месяц — все функции бесплатно; подключение по ссылке на ваш ресторан в Grab или GoFood.', 'First month free with all features; connect by pasting your restaurant link from Grab or GoFood.', 'Bulan pertama gratis dengan semua fitur; hubungkan dengan menempelkan tautan restoran Anda dari Grab atau GoFood.', 'เดือนแรกฟรีครบทุกฟีเจอร์ เชื่อมต่อได้ด้วยการวางลิงก์ร้านของคุณจาก Grab หรือ GoFood')}
+                  {t('Первые 14 дней все функции бесплатно; подключение по ссылке на ваш ресторан в Grab или GoFood.', 'First 14 days free with all features; connect by pasting your restaurant link from Grab or GoFood.', '14 hari pertama gratis dengan semua fitur; hubungkan dengan menempelkan tautan restoran Anda dari Grab atau GoFood.', '14 วันแรกฟรีครบทุกฟีเจอร์ เชื่อมต่อได้ด้วยการวางลิงก์ร้านของคุณจาก Grab หรือ GoFood')}
                 </p>
               </motion.div>
 
               {/* Software testimonial — real client review */}
               <motion.div {...fadeIn} className="glass-card p-6 sm:p-8 rounded-2xl mt-8">
                 <p className="text-sm uppercase tracking-wide text-brand-muted mb-5">
-                  {t('Отзыв пользователя Delivery Booster App', 'What a Delivery Booster App user says', 'Ulasan pengguna Delivery Booster App', 'เสียงจากผู้ใช้ Delivery Booster App')}
+                  {t('Отзыв пользователя Delivery Tracker', 'What a Delivery Tracker user says', 'Ulasan pengguna Delivery Tracker', 'เสียงจากผู้ใช้ Delivery Tracker')}
                 </p>
                 <blockquote className="space-y-4 text-brand-text border-l-2 border-brand-green pl-5">
                   <p>

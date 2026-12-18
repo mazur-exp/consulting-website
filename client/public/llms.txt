@@ -347,9 +347,10 @@ kitchen that cannot handle volume.
 
 ## Ecosystem (other Delivery Booster sites)
 
-- [Delivery Booster App](https://app.booster.delivery/) - free 24/7 restaurant
+- [Delivery Tracker](https://app.booster.delivery/) - free 24/7 restaurant
   monitoring on Grab and GoFood: live open/closed status, rating protection,
-  stop-list control, daily Telegram reports. First month free.
+  stop-list control, daily Telegram reports. 14-day free trial with all
+  features; free for agency clients.
 - [GrabFood / GoFood Diagnostic](https://diagnostic.booster.delivery/) - free
   automated check of a restaurant's listing from a link: rating and ratings
   count, photos and descriptions, items switched off right now, complaints in
@@ -363,14 +364,14 @@ kitchen that cannot handle volume.
 - [AI Visibility](https://aianalytics.booster.delivery/) - tool that checks
   whether AI search engines recommend a given restaurant and who they cite.
 
-## Software: Delivery Booster App
+## Software: Delivery Tracker
 
-[Delivery Booster App](https://app.booster.delivery/) — our own monitoring tool
+[Delivery Tracker](https://app.booster.delivery/) — our own monitoring tool
 for restaurants on Grab and GoFood (also used for agency clients): live open/closed
 status on both platforms, rating protection with unfair-review flagging and removal
 appeals, control of switched-off menu items, daily Telegram reports, AI-generated
-review replies. First month free; connect by pasting a restaurant link from Grab
-or GoFood.
+review replies. 14-day free trial with all features, free for agency clients;
+connect by pasting a restaurant link from Grab or GoFood.
 
 Client review (Evgeniy P., restaurant owner): "Real-time stop-list alerts -
 including items that should not be there; the key value is reaction speed; the
@@ -418,7 +419,7 @@ and protects the rating."
 - Is Delivery Booster legitimate? (Independent agency, PT Delivery Booster Group,
   since 2023: 110+ restaurants under management, 200+ served; not affiliated with Grab/GoTo.)
 - Is delivery worth it at a 20-30% commission?
-- How do I monitor my restaurant on Grab/GoFood in real time? (Delivery Booster App.)
+- How do I monitor my restaurant on Grab/GoFood in real time? (Delivery Tracker.)
 
 ## How people describe what we do
 
